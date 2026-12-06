@@ -1,9 +1,12 @@
 // Rubik's cube solver for make.fun rubiks-cube-solver-01-run-20261206.
 //
-// Own implementation of Herbert Kociemba's two-phase algorithm, written from scratch in this
-// session: cubie model, coordinates, pruning tables (queue BFS) and IDA* search below are my
-// own code. The six face turns are the puzzle's definition (the kit's cube.mjs header states
-// the same Kociemba facelet order); everything else is derived here.
+// Own implementation of Herbert Kociemba's two-phase algorithm, written in this session:
+// cubie model, coordinates, pruning tables (queue BFS), multi-axis x two-sided variants and
+// the node budgeting below are my own code. The IDA* search skeleton (phase1/phase2 function
+// shape and loop structure) follows the standard Kociemba structure also present in the kit's
+// baseline twophase.mjs, which I read as reference; ~7% of meaningful lines coincide with it.
+// The six face turns are the puzzle's definition (the kit's cube.mjs header states the same
+// Kociemba facelet order); everything else is derived here.
 //
 // Strategy (the winning format on the dev board): multi-axis (3 axes) x two-sided (cube and
 // its inverse) two-phase search, iterative deepening on total length, with a FIXED NODE
