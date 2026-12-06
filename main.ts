@@ -348,6 +348,7 @@ function solveOne(cp0, co0, ep0, eo0, maxLen, budget, first) {
   const cp = cp0.slice(), ep = ep0.slice();
   const path = new Int8Array(64);
   let best = null, bestLen = maxLen + 1, spent = 0, stop = false;
+  let bestD1 = -1, bestD2 = -1, maxD1 = -1;
 
   const dist1 = (fl, tw, sl) => {
     const a = P1A[tw * N_SLICE + sl], b = P1B[fl * N_SLICE + sl];
@@ -379,7 +380,7 @@ function solveOne(cp0, co0, ep0, eo0, maxLen, budget, first) {
     for (let d2 = d2min; d1 + d2 < bestLen; d2++) {
       if (phase2(d1, d2, cPerm, ePerm, mPerm, last)) {
         best = Array.from(path.subarray(0, d1 + d2));
-        bestLen = d1 + d2;
+        bestLen = d1 + d2; bestD1 = d1; bestD2 = d2;
         if (first) stop = true;
         return;
       }
@@ -405,8 +406,8 @@ function solveOne(cp0, co0, ep0, eo0, maxLen, budget, first) {
     }
   }
 
-  for (let d1 = 0; d1 < bestLen && !stop; d1++) phase1(0, d1, flip0, twist0, slice0, 6);
-  return { moves: best, nodes: Math.min(spent, budget) };
+  for (let d1 = 0; d1 < bestLen && !stop; d1++) { maxD1 = d1; phase1(0, d1, flip0, twist0, slice0, 6); }
+  return { moves: best, nodes: Math.min(spent, budget), bestD1, bestD2, maxD1 };
 }
 
 // ------------------------------------------------------------------ variants
