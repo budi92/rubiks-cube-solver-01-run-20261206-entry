@@ -501,9 +501,14 @@ function solveVariant(state, facelets, axis, inverse, bestLen, budget, first) {
 // first solution (<=22, identity view, forward). Then improvement rounds spend the rest
 // on the cubes furthest from 14 moves (14 is the smallest possible par: a 14-move
 // solution scores 1000 whatever the par), trying the remaining variants in fixed order.
-const TOTAL_NODES = 24000000;
-const FALLBACK_NODES = 300000;
-const SLICE_NODES = 1000000;
+// Measured on the practice set (local Node, ~5.5M nodes/s): a single two-phase variant
+// plateaus at ~19-21 moves past ~5M nodes, and 6M-node slices are the best use of the
+// remaining budget (deeper slices barely improve; 1M slices waste nodes re-finding the
+// first solution). TOTAL 84M nodes runs ~16 s locally including the ~1.6 s table build,
+// leaving margin under the 60 s wall on a slower server.
+const TOTAL_NODES = 84000000;
+const FALLBACK_NODES = 3000000;
+const SLICE_NODES = 6000000;
 const TARGET_LEN = 14;
 
 function solveCube(facelets, budgetLeft) {
